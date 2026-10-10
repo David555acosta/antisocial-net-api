@@ -1,6 +1,7 @@
 const Joi = require('joi');
 
 const schemaPost = Joi.object({
+    
     created_at: Joi.date().iso().required().messages({
         'date.base': '{#label} debe ser una fecha válida',
         'date.format': '{#label} debe tener formato YYYY-MM-DD',
