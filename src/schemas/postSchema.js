@@ -1,13 +1,36 @@
 const Joi = require('joi');
 
 const schemaPost = Joi.object({
-    
-    created_at: Joi.date().iso().required().messages({
-        'date.base': '{#label} debe ser una fecha válida',
-        'date.format': '{#label} debe tener formato YYYY-MM-DD',
-        'date.max': '{#label} no puede ser una fecha futura',
-        'any.required': '{#label} es requerido',
-    }),
+
+    created_at: Joi.string()
+        .pattern(/^\d{4}-\d{2}-\d{2}$/)
+        .custom((value, helpers) => {
+            const fecha = new Date(`${value}T00:00:00`);
+            const ahora = new Date();
+
+
+            if (
+                fecha.getFullYear() !== Number(value.slice(0, 4)) ||
+                fecha.getMonth() + 1 !== Number(value.slice(5, 7)) ||
+                fecha.getDate() !== Number(value.slice(8, 10))
+            ) {
+                return helpers.error('date.invalid');
+            }
+
+            if (fecha > new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate())) {
+                return helpers.error('date.max');
+            }
+
+            return value;
+        })
+        .required()
+        .messages({
+            'string.base': '{#label} debe ser una fecha válida',
+            'string.pattern.base': '{#label} debe tener formato YYYY-MM-DD',
+            'date.invalid': '{#label} no es una fecha real',
+            'date.max': '{#label} no puede ser una fecha futura',
+            'any.required': '{#label} es requerido',
+        }),
 
     descripcion: Joi.string()
         .trim()

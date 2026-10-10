@@ -9,7 +9,7 @@ const { schemaPost } = require("../schemas/postSchema")
 
 
 router.get('/', controllerPost.getAllPost)
-router.get('/:id', validadorId, controllerPost.getPostById)
+router.get('/:id', validadorId, validatorExist(Post) , controllerPost.getPostById)
 router.post('/', validatorSchema(schemaPost), controllerPost.addPost)
 router.put('/:id', validadorId, validatorExist(Post), validatorSchema(schemaPost), controllerPost.updatePostById)
 router.delete('/:id', validadorId, validatorExist(Post), controllerPost.deletePostById)
