@@ -1,10 +1,17 @@
+require('dotenv').config();
+
 const express = require("express");
-const db = require("./db/models/index");
-const PORT = 3000;
+const { sequelize } = require("./db/models")
+const routes = require("./routes/index")
+
+const PORT = process.env.PORT || 3000;
 
 const app = express();
-
 app.use(express.json());
+
+
+app.use('/redSocial/post', routes.postRoutes)
+
 
 
 app.listen(PORT, (err) => {
@@ -12,6 +19,6 @@ app.listen(PORT, (err) => {
     console.error(err.message);
     process.exit(1);
   }
-  db.sequelize.sync();
-  console.log(`la APP esta escuchando en el puerto ${PORT}...`);
+  sequelize.sync({ force: true })
+  console.log(`La APP está escuchando en el puerto ${PORT}...`);
 });
