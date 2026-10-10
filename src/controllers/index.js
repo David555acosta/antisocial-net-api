@@ -1,5 +1,5 @@
 const controllerPost = require("../controllers/postController")
+const controllerUser = require("../controllers/userController")
 
 
-
-module.exports = { controllerPost }
+module.exports = { controllerPost , controllerUser }

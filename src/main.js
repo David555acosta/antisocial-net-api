@@ -11,7 +11,7 @@ app.use(express.json());
 
 
 app.use('/redSocial/post', routes.postRoutes)
-
+app.use('/redSocial/users', routes.userRoutes);
 
 
 app.listen(PORT, (err) => {
