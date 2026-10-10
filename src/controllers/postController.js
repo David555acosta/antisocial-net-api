@@ -5,6 +5,8 @@ const getAllPost = async (req, res) => {
     res.status(200).json(posts)
 }
 
+
+///
 const getPostById = async (req, res) => {
     const post = await Post.findByPk(req.params.id)
     res.status(200).json(post)
