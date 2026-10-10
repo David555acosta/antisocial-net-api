@@ -16,6 +16,14 @@ module.exports = (sequelize, DataTypes) => {
   Post.init({
     created_at: DataTypes.DATE,
     descripcion: DataTypes.STRING,
+    antiquity: {
+      type: new DataTypes.VIRTUAL(DataTypes.NUMBER,["created_at"]),
+      get: function() {
+        return Math.floor(
+          (new Date() - new Date(this.get("created_at"))) 
+          / (1000 * 60 * 60 * 24 * 365.25))
+      }
+    }
   }, {
     sequelize,
     modelName: 'Post',

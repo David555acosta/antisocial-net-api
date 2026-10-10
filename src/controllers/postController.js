@@ -26,12 +26,11 @@ const deletePostById = async (req, res) => {
 
 
 const updatePostById = async (req, res) => {
-    const idPost = req.params.id;
-    const datesUpdate = req.body;
-    const post = await Post.findByPk(idPost)
-
-    await Post.update(datesUpdate);
-    response.status(200).json(post);
+    const id = req.params.id
+    const act = req.body
+    const post = await Post.findByPk(id)
+    await post.update(act)
+    res.status(200).json(post)
 
 }
 
