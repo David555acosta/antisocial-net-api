@@ -16,4 +16,22 @@ const validatorPostHasTag = async (req, res, next) => {
     if (!(await post.hasTag(Number(req.params.idTag)))) return res.status(404).json({ message: 'Ese post no tiene ese tag' });
     next();
 };
-module.exports = { validatorTagNameUnique, validatorPostHasNoTag, validatorPostHasTag };
+const validatorTagBody = async (req, res, next) => {
+    if (!await Tag.findByPk(req.body.idTag)) {
+        return res.status(404).json({ message: 'El tag no existe' });
+    }
+    next();
+};
+
+const validatorTagParam = async (req, res, next) => {
+    const idTag = Number(req.params.idTag);
+    if (!/^\d+$/.test(req.params.idTag) || !Number.isSafeInteger(idTag) || idTag <= 0) {
+        return res.status(400).json({ message: 'idTag debe ser un entero positivo' });
+    }
+    if (!await Tag.findByPk(idTag)) {
+        return res.status(404).json({ message: 'El tag no existe' });
+    }
+    next();
+};
+
+module.exports = { validatorTagNameUnique, validatorPostHasNoTag, validatorPostHasTag, validatorTagBody, validatorTagParam };

@@ -1,4 +1,5 @@
 const postRoutes = require('./postRoutes');
 const tagRoutes = require('./tagRoutes');
-const commentRoutes = require('./commentRoutes');
-module.exports = { postRoutes, tagRoutes, commentRoutes, userRoutes };
+
+// Comentarios pendientes: no cargar su router hasta completar User.
+module.exports = { postRoutes, tagRoutes };
