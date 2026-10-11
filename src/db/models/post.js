@@ -10,7 +10,11 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
+      Post.belongsToMany(models.Tag, {
+        through: models.TagPost, as: 'tags',
+        foreignKey: 'idPost', otherKey: 'idTag'
+      });
+      Post.hasMany(models.Comment, { foreignKey: 'idPost', as: 'comments', onDelete: 'CASCADE' });
     }
   }
   Post.init({
