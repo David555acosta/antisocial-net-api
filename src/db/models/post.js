@@ -11,7 +11,7 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       Post.belongsToMany(models.Tag, {
-        through: models.TagPost, as: 'tags',
+        through: 'TagPost', timestamps: false, as: 'tags',
         foreignKey: 'idPost', otherKey: 'idTag'
       });
       Post.hasMany(models.Comment, { foreignKey: 'idPost', as: 'comments', onDelete: 'CASCADE' });

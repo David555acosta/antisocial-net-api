@@ -4,7 +4,7 @@ module.exports = (sequelize, DataTypes) => {
     class Tag extends Model {
         static associate(models) {
             Tag.belongsToMany(models.Post, {
-                through: models.TagPost, as: 'posts',
+                through: 'TagPost', timestamps: false, as: 'posts',
                 foreignKey: 'idTag', otherKey: 'idPost'
             });
         }
