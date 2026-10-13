@@ -48,4 +48,21 @@ const schemaPost = Joi.object({
     'object.unknown': 'El atributo {#label} no está permitido',
 });
 
-module.exports = { schemaPost };
+
+const schemaQueryOrder = Joi.object({
+    order: Joi.string()
+        .insensitive()
+        .valid("asc", "desc")
+        .uppercase()
+        .default("DESC")
+        .messages({
+            "any.only": "order debe ser ASC o DESC",
+            "string.base": "order debe ser un texto",
+        }),
+})
+    .unknown(false)
+    .messages({
+        "object.unknown": "El parámetro {#label} no está permitido en esta ruta",
+    })
+
+module.exports = { schemaPost , schemaQueryOrder };

@@ -8,6 +8,8 @@ const getTagById = async (req, res) => {
     res.status(200).json(await Tag.findByPk(req.params.id));
 };
 
+
+
 const addTag = async (req, res) => {
     res.status(201).json(await Tag.create(req.body));
 };
