@@ -1,109 +1,60 @@
-const { Post, Tag } = require("../db/models");
+const { Post } = require('../db/models')
 
 const getAllPost = async (req, res) => {
-  try {
-    const posts = await Post.findAll({
-      order: [["created_at", req.validatedQuery.order]],
-    });
+    const posts = await Post.findAll({})
+    res.status(200).json(posts)
+}
 
-    res.status(200).json(posts);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
 
 ///
 const getPostById = async (req, res) => {
-  try {
-    const idX = req.params.id;
-    const post = await Post.findByPk(idX, {
-      include: [{ model: Tag, as: "tags", through: { attributes: [] } }],
-    });
-
-    res.status(200).json(post);
-  } catch (error) {
-    res.status(500).json(error.message);
-  }
-};
+    const post = await Post.findByPk(req.params.id)
+    res.status(200).json(post)
+}
 
 const addPost = async (req, res) => {
-  try {
-    const post = req.body;
-    const postCreado = await Post.create(post);
+    const post = req.body
+    const postCreado = await Post.create(post)
 
-    res.status(201).json(postCreado);
-  } catch (error) {
-    res.status(500).json(error.message);
-  }
-};
+    res.status(201).json(postCreado)
+
+}
 
 const deletePostById = async (req, res) => {
-  try {
     const postDeleted = await Post.findByPk(req.params.id);
     await postDeleted.destroy();
-    res.status(201).json(postDeleted);
-  } catch (error) {}
-};
+    res.status(201).json(postDeleted)
+}
+
 
 const updatePostById = async (req, res) => {
-  try {
-    const id = req.params.id;
-    const act = req.body;
-    const post = await Post.findByPk(id);
-    await post.update(act);
-    res.status(200).json(post);
-  } catch (error) {
-    res.status(500).json(error.message);
-  }
-};
+    const id = req.params.id
+    const act = req.body
+    const post = await Post.findByPk(id)
+    await post.update(act)
+    res.status(200).json(post)
 
-
-// lo que se busca con esta logica es que al actualizar un tag desde un post solo se actualize para ese post
-// sino todos los post que tengan vinculado un tag x se les va a actualizar en cadena
-const updatePostTagById = async (req, res) => {
-  try {
-    // no me parecio correcto anidar toda esta logica en un middleware ya que si nos enfocamos en un post
-    // y quisieramos de ese post actualizar un tag , no se podria desde otra entidad
-
-
-    //si llego hasta aqui el id del post y el tag son validos
-    // se verifico que el post exista en la db 
-    // se verifico que el post tiene vinculado el id que deseamos actualizar
-    // se valido lo que llego en el body {"descripcion": seaValido}
+}
 
 
 
 
-    const postId = req.params.id;
-    const oldTagId = req.params.idTag;
-    const { description } = req.body;
+/*
+const getPostByIdWithUser = async(req, res)=> {
+    const post = await Post.findOne({
+        where: {id:req.params.id},
+        include: [
+            {
+                model: xxx,
+                as: 'actores',
+                through: {attributes: []}
+            }
+        ]
+    })
+    res.status(200).json(post)
+}
+*/
 
-    const post = await Post.findByPk(postId);
 
 
-    // si existe no los trae y sino , crea uno con esa descripcion
-    const [newTag] = await Tag.findOrCreate({ where: { description } });
-
-    
-    await post.removeTag(oldTagId);
-    await post.addTag(newTag);
-
-    
-    const postActualizado = await Post.findByPk(postId, {
-      include: [{ model: Tag, as: "tags", through: { attributes: [] } }],
-    });
-
-    res.status(200).json(postActualizado);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
-
-module.exports = {
-  getAllPost,
-  getPostById,
-  addPost,
-  deletePostById,
-  updatePostById,
-  updatePostTagById,
-};
+module.exports = { getAllPost, getPostById, addPost, deletePostById, updatePostById }
