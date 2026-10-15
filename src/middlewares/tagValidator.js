@@ -1,5 +1,6 @@
 const { Tag, Post } = require('../db/models');
 const { Op } = require('sequelize');
+
 const validatorTagNameUnique = async (req, res, next) => {
     const where = { description: req.body.description };
     if (req.params.id) where.id = { [Op.ne]: req.params.id };
