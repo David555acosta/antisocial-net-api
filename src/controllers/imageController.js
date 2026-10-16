@@ -6,7 +6,7 @@ const getAllImage = async (req, res) => {
 }
 
 
-///
+
 const getImageId = async (req, res) => {
     const image = await PostImage.findByPk(req.params.id)
     res.status(200).json(image)
