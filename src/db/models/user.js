@@ -5,7 +5,17 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {
     static associate(models) {
-      // En caso de necesitar alguna asociación con otros modelos, definir acá.
+    // Usuarios que siguen a este usuario
+      User.hasMany(models.Follower, {
+        foreignKey: 'followedId',
+        as: 'followers'
+        });
+
+      // Usuarios a los que sigue este usuario
+      User.hasMany(models.Follower, {
+        foreignKey: 'followerId',
+        as: 'following'
+      });
     }
   }
   User.init({
