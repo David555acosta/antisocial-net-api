@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const router = Router();
 
-const { Post, Tag } = require("../db/models");
+const { Post, Tag, PostImage } = require("../db/models");
 
 const { controllerPost } = require("../controllers");
 const {
@@ -76,5 +76,14 @@ router.put(
   validatorSchema(schemaTag),  // Valida que en el body llegue una description válida (ej: { description: "friends" })
   controllerPost.updatePostTagById,
 );
+
+router.post(
+    "/:id/image/:idImage",
+    validadorId,
+    validatorExist(Post),
+    validatorExist(PostImage),
+    controllerPost.addImageFromPost,
+
+)
 
 module.exports = router;

@@ -1,4 +1,4 @@
-const { Post, Tag } = require("../db/models");
+const { Post, Tag, PostImage} = require("../db/models");
 
 const getAllPost = async (req, res) => {
   try {
@@ -17,7 +17,7 @@ const getPostById = async (req, res) => {
   try {
     const idX = req.params.id;
     const post = await Post.findByPk(idX, {
-      include: [{ model: Tag, as: "tags", through: { attributes: [] } }],
+      include: [{ model: Tag, as: "tags", through: { attributes: [] } }, { model: PostImage, as : "images",  attributes: ["urlimage"] }],
     });
 
     res.status(200).json(post);
@@ -84,11 +84,11 @@ const updatePostTagById = async (req, res) => {
     // si existe no los trae y sino , crea uno con esa descripcion
     const [newTag] = await Tag.findOrCreate({ where: { description } });
 
-    
+
     await post.removeTag(oldTagId);
     await post.addTag(newTag);
 
-    
+
     const postActualizado = await Post.findByPk(postId, {
       include: [{ model: Tag, as: "tags", through: { attributes: [] } }],
     });
@@ -99,6 +99,23 @@ const updatePostTagById = async (req, res) => {
   }
 };
 
+
+const addImageFromPost = async (req, res) => {
+  try {
+    const { id: idPost, idImage } = req.params;
+
+    const post = await Post.findByPk(idPost);
+    const image = await PostImage.findByPk(idImage);
+
+    await post.addImage(image);
+
+    res.status(200).json({ message: "Imagen agregada con éxito al post", post: post });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+
 module.exports = {
   getAllPost,
   getPostById,
@@ -106,4 +123,5 @@ module.exports = {
   deletePostById,
   updatePostById,
   updatePostTagById,
+  addImageFromPost,
 };

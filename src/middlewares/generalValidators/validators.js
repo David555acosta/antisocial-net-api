@@ -14,6 +14,9 @@ const validatorExist = (modelo) => {
 const validadorId = (req, res, next) => {
     const { id } = req.params;
 
+
+
+
     if (!/^\d+$/.test(id) || Number(id) <= 0) {
         return res.status(400).json({
             message: `El id ${id} debe ser un número entero mayor a 0`

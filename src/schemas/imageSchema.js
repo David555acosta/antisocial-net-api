@@ -2,14 +2,7 @@ const Joi = require('joi');
 
 const schemaImage = Joi.object({
 
-    postId: Joi.number()
-        .integer()
-        .positive()
-        .required()
-        .messages({
-            'number.base': 'postId debe ser un número entero',
-            'any.required': 'La imagen debe estar asociada obligatoriamente a un Post'
-        }),
+
 
 
     urlimage: Joi.string()
