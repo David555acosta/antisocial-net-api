@@ -1,41 +1,71 @@
-const { PostImage } = require('../db/models')
+const { PostImage } = require('../db/models');
+const fs = require('fs');
+const path = require('path');
 
 const getAllImage = async (req, res) => {
-    const image = await PostImage.findAll({})
-    res.status(200).json(image)
-}
-
-
+    try {
+        const images = await PostImage.findAll({});
+        res.status(200).json(images);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
 
 const getImageId = async (req, res) => {
-    const image = await PostImage.findByPk(req.params.id)
-    res.status(200).json(image)
-}
+    try {
+        const image = await PostImage.findByPk(req.params.id);
+        res.status(200).json(image);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
 
 const uploadImage = async (req, res) => {
-    const image = req.body
-    const imageSubido = await PostImage.create(image)
+    try {
+        const fileUrl = `/uploads/${req.file.filename}`;
+        const idPost = req.body.idPost || null;
 
-    res.status(201).json(imageSubido)
+        const imageSubida = await PostImage.create({
+            urlimage: fileUrl,
+            idPost: idPost
+        });
 
-}
+        res.status(201).json(imageSubida);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
 
 const deleteImageId = async (req, res) => {
-    const imageDelete = await PostImage.findByPk(req.params.id);
-    await imageDelete.destroy();
-    res.status(201).json(imageDelete)
-}
+    try {
+        const imageDelete = await PostImage.findByPk(req.params.id);
 
+        if (imageDelete) {
+            if (imageDelete.urlimage) {
+                const filePath = path.join(__dirname, '..', imageDelete.urlimage);
+                if (fs.existsSync(filePath)) {
+                    fs.unlinkSync(filePath);
+                }
+            }
+            await imageDelete.destroy();
+        }
+
+        res.status(200).json(imageDelete);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
 
 const updateImageId = async (req, res) => {
-    const id = req.params.id
-    const imageUpdate = req.body
-    const post = await PostImage.findByPk(id)
-    await post.update(imageUpdate)
-    res.status(200).json(post)
+    try {
+        const id = req.params.id;
+        const imageUpdate = req.body;
+        const post = await PostImage.findByPk(id);
+        await post.update(imageUpdate);
+        res.status(200).json(post);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
 
-}
-
-
-
-module.exports = { getAllImage, getImageId, uploadImage, deleteImageId, updateImageId }
+module.exports = { getAllImage, getImageId, uploadImage, deleteImageId, updateImageId };

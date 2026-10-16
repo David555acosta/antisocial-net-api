@@ -1,23 +1,28 @@
-    const { Router } = require('express')
-    const router = Router()
+const { Router } = require('express');
+const router = Router();
 
-    const { PostImage } = require("../db/models")
+const { PostImage } = require("../db/models");
+const { getAllImage, getImageId, uploadImage, deleteImageId, updateImageId } = require("../controllers/imageController");
 
-    // IMPORTACIÓN DIRECTA: Traemos los métodos directo del archivo sin pasar por el index general
-    const { getAllImage, getImageId, uploadImage, deleteImageId, updateImageId } = require("../controllers/imageController")
+const { validatorExist, validadorId, validatorSchema } = require("../middlewares/generalValidators/validators");
 
-    const { validatorExist, validadorId, validatorSchema } = require("../middlewares/generalValidators/validators")
-    const { schemaImage } = require("../schemas/imageSchema")
+const upload = require("../middlewares/upload");
+// Importas directamente desde uploadValidator
+const { validatorImageFile } = require("../middlewares/uploadValidator");
+const { schemaImage } = require("../schemas/imageSchema");
 
+router.get('/', getAllImage);
+router.get('/:id', validadorId, validatorExist(PostImage), getImageId);
 
-    router.get('/', getAllImage)
+router.post(
+    '/',
+    upload.single('image'),
+    validatorImageFile,
+    validatorSchema(schemaImage),
+    uploadImage
+);
 
-    router.get('/:id', validadorId, validatorExist(PostImage), getImageId)
+router.put('/:id', validadorId, validatorExist(PostImage), validatorSchema(schemaImage), updateImageId);
+router.delete('/:id', validadorId, validatorExist(PostImage), deleteImageId);
 
-    router.post('/', validatorSchema(schemaImage), uploadImage)
-
-    router.put('/:id', validadorId, validatorExist(PostImage), validatorSchema(schemaImage), updateImageId)
-    
-    router.delete('/:id', validadorId, validatorExist(PostImage), deleteImageId)
-
-    module.exports = router
+module.exports = router;
