@@ -41,4 +41,16 @@ const validatorSchema = (schema) => {
     }
 }
 
-module.exports = { validatorExist, validadorId, validatorSchema }
+const validatorExistInBody = (modelo, campo) => {
+    return async (req, res, next) => {
+        const id = req.body[campo]
+        const instance = await modelo.findByPk(id)
+        if (!instance)
+            return res.status(404).json({
+                message: `El ${campo} ${id} no existe en el modelo ${modelo.name}`
+            })
+        next()
+    }
+}
+
+module.exports = { validatorExist, validadorId, validatorSchema, validatorExistInBody }

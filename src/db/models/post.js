@@ -14,6 +14,10 @@ module.exports = (sequelize, DataTypes) => {
         through: 'TagPost', timestamps: false, as: 'tags',
         foreignKey: 'idPost', otherKey: 'idTag'
       });
+      // Comment se carga recién cuando existe User (ver models/index.js); el guard se puede quitar entonces.
+      if (models.Comment) {
+        Post.hasMany(models.Comment, { foreignKey: 'idPost', as: 'comments' });
+      }
     }
   }
   Post.init({

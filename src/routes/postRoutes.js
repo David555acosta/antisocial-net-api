@@ -2,9 +2,9 @@ const { Router } = require('express')
 const router = Router()
 
 
-const { Post, Tag } = require("../db/models")
+const { Post, Tag, User } = require("../db/models")
 const { controllerPost } = require("../controllers")
-const { validatorExist, validadorId, validatorSchema } = require("../middlewares/generalValidators/validators")
+const { validatorExist, validadorId, validatorSchema, validatorExistInBody } = require("../middlewares/generalValidators/validators")
 const { schemaPost } = require("../schemas/postSchema")
 
 
@@ -20,5 +20,11 @@ const { validatorPostHasNoTag, validatorPostHasTag, validatorTagBody, validatorT
 router.get('/:id/tags', validadorId, validatorExist(Post), postTag.getPostTags);
 router.post('/:id/tags', validadorId, validatorExist(Post), validatorSchema(schemaPostTag), validatorTagBody, validatorPostHasNoTag, postTag.addPostTag);
 router.delete('/:id/tags/:idTag', validadorId, validatorExist(Post), validatorTagParam, validatorPostHasTag, postTag.removePostTag);
+
+const commentController = require('../controllers/commentController');
+const { schemaPostComment } = require('../schemas/comment.schema');
+
+router.get('/:id/comments', validadorId, validatorExist(Post), commentController.getPostComments);
+router.post('/:id/comments', validadorId, validatorExist(Post), validatorSchema(schemaPostComment), validatorExistInBody(User, 'idUser'), commentController.addComment);
 
 module.exports = router

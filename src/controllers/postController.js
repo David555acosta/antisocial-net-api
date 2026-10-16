@@ -1,4 +1,4 @@
-const { Post } = require('../db/models')
+const { Post, Comment } = require('../db/models')
 
 const getAllPost = async (req, res) => {
     const posts = await Post.findAll({})
@@ -8,8 +8,13 @@ const getAllPost = async (req, res) => {
 
 ///
 const getPostById = async (req, res) => {
-    const post = await Post.findByPk(req.params.id)
-    res.status(200).json(post)
+    // Comment puede ser undefined hasta que se incorpore User; el guard se puede quitar entonces.
+    const include = Comment ? [{ model: Comment, as: 'comments' }] : []
+    const post = await Post.findByPk(req.params.id, { include })
+    const data = post.toJSON()
+    // isVisible es un atributo virtual: no se puede filtrar en el where, se filtra acá.
+    if (data.comments) data.comments = data.comments.filter(c => c.isVisible)
+    res.status(200).json(data)
 }
 
 const addPost = async (req, res) => {
