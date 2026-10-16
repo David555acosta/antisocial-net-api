@@ -27,7 +27,7 @@ const validadorId = (req, res, next) => {
 const validatorSchema = (schema) => {
     return (req, res, next) => {
         const dataAValidar = req.body
-        const result = schema.validate(dataAValidar, { abortEarly: false })
+        const result = schema.required().validate(dataAValidar, { abortEarly: false })
         if (result.error) {
             return res.status(400).json({
                 errores: result.error.details.map(e => {
@@ -36,6 +36,7 @@ const validatorSchema = (schema) => {
             })
         }
 
+        req.body = result.value
         next()
     }
 }
