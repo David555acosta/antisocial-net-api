@@ -16,11 +16,13 @@ const schemaFollower = Joi.object({
         .integer()
         .positive()
         .required()
+        .invalid(Joi.ref('followerId'))
         .messages({
             'number.base': 'followedId debe ser un número',
             'number.integer': 'followedId debe ser un número entero',
             'number.positive': 'followedId debe ser mayor que cero',
             'any.required': 'followedId es requerido',
+            'any.invalid': 'Un usuario no puede seguirse a sí mismo',
         }),
 }).unknown(false).messages({
     'object.unknown': 'El atributo {#label} no está permitido',
