@@ -116,6 +116,23 @@ const addImageFromPost = async (req, res) => {
 };
 
 
+
+const deleteImageFromPost = async (req, res) => {
+  try {
+    const { id: idPost, idImage } = req.params;
+
+    const post = await Post.findByPk(idPost);
+    const image = await PostImage.findByPk(idImage);
+
+    await post.removeImage(image);
+
+    res.status(200).json({ message: "Imagen eliminada con éxito al post", post: post });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+
 module.exports = {
   getAllPost,
   getPostById,
@@ -124,4 +141,5 @@ module.exports = {
   updatePostById,
   updatePostTagById,
   addImageFromPost,
+  deleteImageFromPost
 };

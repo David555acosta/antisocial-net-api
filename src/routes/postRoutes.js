@@ -86,4 +86,14 @@ router.post(
 
 )
 
+
+router.delete(
+    "/:id/image/:idImage",
+    validadorId,
+    validatorExist(Post),
+    validatorExist(PostImage),
+    controllerPost.deleteImageFromPost,
+
+)
+
 module.exports = router;
