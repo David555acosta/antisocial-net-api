@@ -1,0 +1,12 @@
+const { Router } = require('express');
+const { Comment, Post, User } = require('../db/models');
+const controller = require('../controllers/commentController');
+const { validatorExist, validadorId, validatorSchema, validatorExistInBody } = require('../middlewares/generalValidators/validators');
+const { schemaComment, schemaCommentUpdate } = require('../schemas/comment.schema');
+const router = Router();
+router.get('/', controller.getComments);
+router.post('/', validatorSchema(schemaComment), validatorExistInBody(User, 'idUser'), validatorExistInBody(Post, 'idPost'), controller.addComment);
+router.get('/:id', validadorId, validatorExist(Comment), controller.getCommentById);
+router.put('/:id', validadorId, validatorExist(Comment), validatorSchema(schemaCommentUpdate), controller.updateComment);
+router.delete('/:id', validadorId, validatorExist(Comment), controller.deleteComment);
+module.exports = router;

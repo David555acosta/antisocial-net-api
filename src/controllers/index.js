@@ -1,5 +1,3 @@
-const controllerPost = require("../controllers/postController")
-
-
-
-module.exports = { controllerPost }
+const controllerPost = require('./postController');
+const controllerTag = require('./tagController');
+module.exports = { controllerPost, controllerTag };

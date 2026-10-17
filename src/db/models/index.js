@@ -22,6 +22,7 @@ fs
     return (
       file.indexOf('.') !== 0 &&
       file !== basename &&
+      file !== 'comment.js' && // Comentarios pendientes hasta incorporar User y su configuración.
       file.slice(-3) === '.js' &&
       file.indexOf('.test.js') === -1
     );
