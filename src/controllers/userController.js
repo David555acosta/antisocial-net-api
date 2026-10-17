@@ -1,9 +1,13 @@
 const {User} = require('../db/models')
 
 const createUser = async(req, res) => {
+    try {
         const { nickName } = req.body
         const user = await User.create({ nickName})
         return res.status(201).json(user)
+    } catch(error){
+        res.status(500).json({error: error.message})
+    }
   
 }
 
