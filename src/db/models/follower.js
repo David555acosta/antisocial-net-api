@@ -16,11 +16,7 @@ module.exports = (sequelize, DataTypes) => {
   }
 
   Follower.init({
-    id: {
-      type: DataTypes.INTEGER,
-      primaryKey: true,
-      autoIncrement: true
-    },
+
     followerId: {
       type: DataTypes.INTEGER,
       allowNull: false
