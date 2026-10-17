@@ -12,6 +12,7 @@ app.use(express.json());
 
 app.use('/redSocial/post', routes.postRoutes)
 app.use('/redSocial/users', routes.userRoutes);
+app.use('/redSocial/image', routes.imageRoutes)
 app.use('/redSocial/followers', routes.followerRoutes)
 app.use('/redSocial/tag', routes.tagRoutes)
 
