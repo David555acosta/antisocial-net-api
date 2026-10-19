@@ -9,7 +9,11 @@ module.exports = (sequelize, DataTypes) => {
         timestamps: false,
         as: 'tags',
         foreignKey: 'idPost',
-        otherKey: 'idTag'
+        otherKey: 'idTag'})
+
+      Post.hasMany(models.PostImage, {
+        foreignKey: 'idPost',
+        as: 'images'
       });
 
       // Relación con User: Un post pertenece a un usuario
@@ -22,6 +26,8 @@ module.exports = (sequelize, DataTypes) => {
         Post.hasMany(models.Comment, { foreignKey: 'idPost', as: 'comments' });
       }
     }
+
+
   }
 
   Post.init({

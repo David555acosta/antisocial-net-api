@@ -1,4 +1,4 @@
-const { Post, Tag, Comment } = require("../db/models");
+const { Post, Tag, Comment, PostImage} = require("../db/models");
 
 const getAllPost = async (req, res) => {
   try {
@@ -18,9 +18,9 @@ const getPostById = async (req, res) => {
 
     // Incluimos tanto Tags como Comments
     const include = [
-      { model: Tag, as: "tags", through: { attributes: [] } }
+      { model: Tag, as: "tags", through: { attributes: [] } },
+      { model: PostImage, as: "images", attributes: ["id", "urlimage"] },
     ];
-
     if (Comment) {
       include.push({ model: Comment, as: "comments" });
     }
@@ -126,11 +126,20 @@ const getCommentsByPost = async (req, res) => {
     return res.status(500).json({ error: error.message });
   }
 };
+const addImageFromPost = async (req, res) => {
+  try {
+    const { id: idPost, idImage } = req.params;
 
+    const post = await Post.findByPk(idPost);
+    const image = await PostImage.findByPk(idImage);
 
+    await post.addImage(image);
 
-
-
+    res.status(200).json({ message: "Imagen agregada con éxito al post", post: post });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
 module.exports = {
   getAllPost,
   getPostById,
@@ -138,5 +147,5 @@ module.exports = {
   deletePostById,
   updatePostById,
   updatePostTagById,
-  getCommentsByPost
+  addImageFromPost
 };

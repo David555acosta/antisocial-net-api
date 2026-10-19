@@ -1,7 +1,8 @@
 const { Router } = require("express");
 const router = Router();
 
-const { Post, User } = require("../db/models");
+const { Post, Tag, PostImage, User} = require("../db/models");
+
 const { controllerPost } = require("../controllers");
 const postTag = require("../controllers/postTagController");
 const commentController = require("../controllers/commentController");
@@ -50,7 +51,15 @@ router.delete(
   validatorExist(Post),
   controllerPost.deletePostById
 );
+// IMAGENES
+router.post(
+    "/:id/image/:idImage",
+    validadorId,
+    validatorExist(Post),
+    validatorExist(PostImage),
+    controllerPost.addImageFromPost,
 
+)
 // ----------------------------------------------------------------------------
 // Rutas de Tags sobre Post
 // ----------------------------------------------------------------------------
@@ -108,5 +117,7 @@ router.get(
   validatorExist(Post),
   commentController.getPostComments
 );
+
+
 
 module.exports = router;
