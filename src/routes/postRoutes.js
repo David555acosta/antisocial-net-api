@@ -192,7 +192,6 @@ router.post(
   "/:id/image/:idImage",
   validadorId,
   validatorExist(Post),
-  validatorExist(PostImage),
   controllerPost.addImageFromPost
 );
 
