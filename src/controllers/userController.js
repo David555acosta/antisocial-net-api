@@ -1,4 +1,4 @@
-const { User, Post } = require('../db/models')
+const { User, Post, Comment } = require('../db/models')
 
 const createUser = async (req, res) => {
     try {
@@ -90,7 +90,7 @@ const getUserPosts = async (req, res) => {
 
 
 
-// PUT /redSocial/users/:id/posts/:idPost
+
 const updatePostByUser = async (req, res) => {
     try {
         const { idPost } = req.params;
@@ -105,7 +105,7 @@ const updatePostByUser = async (req, res) => {
     }
 };
 
-// DELETE /redSocial/users/:id/posts/:idPost
+
 const deletePostByUser = async (req, res) => {
     try {
         const { idPost } = req.params;
@@ -120,4 +120,69 @@ const deletePostByUser = async (req, res) => {
 };
 
 
-module.exports = { createUser, getUsers, getUserById, deleteUserById, updateUserById, createPostByUser, getUserPosts, updatePostByUser, deletePostByUser }
+
+
+//////////// afines a comentarios 
+
+
+const addCommentByUserAndPost = async (req, res) => {
+    try {
+        const { id: idUser, idPost } = req.params;
+        const { content } = req.body;
+
+        const newComment = await Comment.create({
+            content,
+            idUser: Number(idUser),
+            idPost: Number(idPost)
+        });
+
+        return res.status(201).json(newComment);
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
+
+const updateCommentByUser = async (req, res) => {
+    try {
+
+        const { comment } = req;
+        const { content } = req.body;
+
+        await comment.update({ content });
+
+        return res.status(200).json({
+            message: 'Comentario actualizado correctamente',
+            comment
+        });
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
+
+const deleteCommentByUser = async (req, res) => {
+    try {
+        const { comment } = req;
+
+        await comment.destroy();
+
+        return res.status(200).json({
+            message: 'Comentario eliminado correctamente'
+        });
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
+
+
+
+
+
+module.exports = {
+    createUser,
+    getUsers, getUserById, deleteUserById, updateUserById,
+    createPostByUser, getUserPosts, updatePostByUser,
+    deletePostByUser, addCommentByUserAndPost, updateCommentByUser, deleteCommentByUser
+}

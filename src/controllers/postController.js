@@ -100,6 +100,37 @@ const updatePostTagById = async (req, res) => {
   }
 };
 
+
+//// afines a post y comentarios
+
+
+const getCommentsByPost = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+
+    const comments = await Comment.findAll({
+      where: { id },
+      include: [
+        {
+          model: User,
+          as: 'user',
+          attributes: ['id', 'nickName']
+        }
+      ],
+      order: [['created_at', 'DESC']]
+    });
+
+    return res.status(200).json(comments);
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+};
+
+
+
+
+
 module.exports = {
   getAllPost,
   getPostById,
@@ -107,4 +138,5 @@ module.exports = {
   deletePostById,
   updatePostById,
   updatePostTagById,
+  getCommentsByPost
 };

@@ -1,25 +1,37 @@
+'use strict';
 const { Model } = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {
     static associate(models) {
       // Usuarios que siguen a este usuario
-      User.hasMany(models.Follower, {
-        foreignKey: 'followedId',
-        as: 'followers'
-      });
+      if (models.Follower) {
+        User.hasMany(models.Follower, {
+          foreignKey: 'followedId',
+          as: 'followers'
+        });
 
-      // Usuarios a los que sigue este usuario
-      User.hasMany(models.Follower, {
-        foreignKey: 'followerId',
-        as: 'following'
-      });
+        User.hasMany(models.Follower, {
+          foreignKey: 'followerId',
+          as: 'following'
+        });
+      }
 
       // Relación con Post: Un usuario tiene muchos posts
-      User.hasMany(models.Post, {
-        foreignKey: 'userId',
-        as: 'posts'
-      });
+      if (models.Post) {
+        User.hasMany(models.Post, {
+          foreignKey: 'userId',
+          as: 'posts'
+        });
+      }
+
+      // Relación con Comment: Protegida para evitar undefined si el modelo no ha cargado
+      if (models.Comment) {
+        User.hasMany(models.Comment, {
+          foreignKey: 'idUser',
+          as: 'comments'
+        });
+      }
     }
   }
 

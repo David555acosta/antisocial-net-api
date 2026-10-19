@@ -100,4 +100,13 @@ router.post(
   commentController.addComment
 );
 
+
+///Obtener todos los comentarios de un post
+router.get(
+  "/:id/comments",
+  validadorId,
+  validatorExist(Post),
+  commentController.getPostComments
+);
+
 module.exports = router;
