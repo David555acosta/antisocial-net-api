@@ -1,4 +1,4 @@
-const { Post, Tag } = require("../db/models");
+const { Post, Tag, Comment, PostImage} = require("../db/models");
 
 const getAllPost = async (req, res) => {
   try {
@@ -12,17 +12,35 @@ const getAllPost = async (req, res) => {
   }
 };
 
-///
 const getPostById = async (req, res) => {
   try {
     const idX = req.params.id;
-    const post = await Post.findByPk(idX, {
-      include: [{ model: Tag, as: "tags", through: { attributes: [] } }],
-    });
 
-    res.status(200).json(post);
+    // Incluimos tanto Tags como Comments
+    const include = [
+      { model: Tag, as: "tags", through: { attributes: [] } },
+      { model: PostImage, as: "images", attributes: ["id", "urlimage"] },
+    ];
+    if (Comment) {
+      include.push({ model: Comment, as: "comments" });
+    }
+
+    const post = await Post.findByPk(idX, { include });
+
+    if (!post) {
+      return res.status(404).json({ message: `No existe un post con el id ${idX}` });
+    }
+
+    const data = post.toJSON();
+
+    // Filtrar comentarios por el atributo virtual isVisible si existen
+    if (data.comments) {
+      data.comments = data.comments.filter((c) => c.isVisible);
+    }
+
+    res.status(200).json(data);
   } catch (error) {
-    res.status(500).json(error.message);
+    res.status(500).json({ error: error.message });
   }
 };
 
@@ -33,7 +51,7 @@ const addPost = async (req, res) => {
 
     res.status(201).json(postCreado);
   } catch (error) {
-    res.status(500).json(error.message);
+    res.status(500).json({ error: error.message });
   }
 };
 
@@ -41,8 +59,10 @@ const deletePostById = async (req, res) => {
   try {
     const postDeleted = await Post.findByPk(req.params.id);
     await postDeleted.destroy();
-    res.status(201).json(postDeleted);
-  } catch (error) {}
+    res.status(200).json(postDeleted);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 };
 
 const updatePostById = async (req, res) => {
@@ -53,42 +73,23 @@ const updatePostById = async (req, res) => {
     await post.update(act);
     res.status(200).json(post);
   } catch (error) {
-    res.status(500).json(error.message);
+    res.status(500).json({ error: error.message });
   }
 };
 
-
-// lo que se busca con esta logica es que al actualizar un tag desde un post solo se actualize para ese post
-// sino todos los post que tengan vinculado un tag x se les va a actualizar en cadena
 const updatePostTagById = async (req, res) => {
   try {
-    // no me parecio correcto anidar toda esta logica en un middleware ya que si nos enfocamos en un post
-    // y quisieramos de ese post actualizar un tag , no se podria desde otra entidad
-
-
-    //si llego hasta aqui el id del post y el tag son validos
-    // se verifico que el post exista en la db 
-    // se verifico que el post tiene vinculado el id que deseamos actualizar
-    // se valido lo que llego en el body {"descripcion": seaValido}
-
-
-
-
     const postId = req.params.id;
     const oldTagId = req.params.idTag;
     const { description } = req.body;
 
     const post = await Post.findByPk(postId);
 
-
-    // si existe no los trae y sino , crea uno con esa descripcion
     const [newTag] = await Tag.findOrCreate({ where: { description } });
 
-    
     await post.removeTag(oldTagId);
     await post.addTag(newTag);
 
-    
     const postActualizado = await Post.findByPk(postId, {
       include: [{ model: Tag, as: "tags", through: { attributes: [] } }],
     });
@@ -99,6 +100,46 @@ const updatePostTagById = async (req, res) => {
   }
 };
 
+
+//// afines a post y comentarios
+
+
+const getCommentsByPost = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+
+    const comments = await Comment.findAll({
+      where: { id },
+      include: [
+        {
+          model: User,
+          as: 'user',
+          attributes: ['id', 'nickName']
+        }
+      ],
+      order: [['created_at', 'DESC']]
+    });
+
+    return res.status(200).json(comments);
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+};
+const addImageFromPost = async (req, res) => {
+  try {
+    const { id: idPost, idImage } = req.params;
+
+    const post = await Post.findByPk(idPost);
+    const image = await PostImage.findByPk(idImage);
+
+    await post.addImage(image);
+
+    res.status(200).json({ message: "Imagen agregada con éxito al post", post: post });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
 module.exports = {
   getAllPost,
   getPostById,
@@ -106,4 +147,5 @@ module.exports = {
   deletePostById,
   updatePostById,
   updatePostTagById,
+  addImageFromPost
 };
