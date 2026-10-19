@@ -3,6 +3,7 @@ const path = require('path');
 const express = require("express");
 const { sequelize } = require("./db/models")
 const routes = require("./routes/index")
+const { swaggerDocs } = require("./swagger.conf");
 
 const PORT = process.env.PORT || 3000;
 
@@ -17,7 +18,7 @@ app.use('/redSocial/followers', routes.followerRoutes)
 app.use('/redSocial/tag', routes.tagRoutes)
 app.use('/redSocial/comment', routes.commentRoutes)
 
-
+swaggerDocs(app);
 app.listen(PORT, (err) => {
   if (err) {
     console.error(err.message);
