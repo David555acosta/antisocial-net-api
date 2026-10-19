@@ -15,6 +15,7 @@ app.use('/redSocial/users', routes.userRoutes);
 app.use('/redSocial/image', routes.imageRoutes)
 app.use('/redSocial/followers', routes.followerRoutes)
 app.use('/redSocial/tag', routes.tagRoutes)
+app.use('/redSocial/comment', routes.commentRoutes)
 
 
 app.listen(PORT, (err) => {
