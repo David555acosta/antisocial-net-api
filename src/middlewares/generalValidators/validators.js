@@ -41,4 +41,5 @@ const validatorSchema = (schema) => {
     }
 }
 
+
 module.exports = { validatorExist, validadorId, validatorSchema }
