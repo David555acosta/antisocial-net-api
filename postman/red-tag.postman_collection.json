@@ -1,0 +1,176 @@
+{
+  "info": {
+    "_postman_id": "e9588c7c-0e49-48b8-a6a5-def5911ffbd5",
+    "name": "red/tag",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52482801",
+    "_collection_link": "https://go.postman.co/collection/52482801-e9588c7c-0e49-48b8-a6a5-def5911ffbd5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "http://localhost:3003/redSocial/post Copy",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"description\" : \"Axel rose\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/redSocial/tag",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "redSocial",
+            "tag"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3003/redSocial/post/1 Copy",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/redSocial/tag",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "redSocial",
+            "tag"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3003/redSocial/post/1 Copy",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/redSocial/tag/4",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "redSocial",
+            "tag",
+            "4"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3003/redSocial/post/1 Copy",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"description\" : \"tag 3 actualizado\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/redSocial/tag/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "redSocial",
+            "tag",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/v1/teachers/ Copy",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/redSocial/tag/1/posts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "redSocial",
+            "tag",
+            "1",
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/redSocial/tag/1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/redSocial/tag/2/posts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "redSocial",
+            "tag",
+            "2",
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/redSocial/tag/1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/redSocial/tag/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "redSocial",
+            "tag",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
