@@ -1,51 +1,123 @@
-const {User} = require('../db/models')
+const { User, Post } = require('../db/models')
 
-const createUser = async(req, res) => {
+const createUser = async (req, res) => {
     try {
         const { nickName } = req.body
-        const user = await User.create({ nickName})
+        const user = await User.create({ nickName })
         return res.status(201).json(user)
-    } catch(error){
-        res.status(500).json({error: error.message})
+    } catch (error) {
+        res.status(500).json({ error: error.message })
     }
-  
+
 }
 
-const getUsers = async(req, res) => {
+const getUsers = async (req, res) => {
     try {
         const users = await User.findAll({})
         return res.status(200).json(users)
-    } catch(error) {
-        res.status(500).json({error: error.message})
+    } catch (error) {
+        res.status(500).json({ error: error.message })
     }
 }
 
-const getUserById = async(req, res) => {
+const getUserById = async (req, res) => {
     try {
         const user = await User.findByPk(req.params.id)
         return res.status(200).json(user)
-    } catch(error){
-        res.status(500).json({error: error.message})
+    } catch (error) {
+        res.status(500).json({ error: error.message })
     }
 }
-const deleteUserById = async(req, res) => {
+const deleteUserById = async (req, res) => {
     try {
         const user = await User.findByPk(req.params.id)
         await user.destroy()
         return res.status(200).json({ message: 'Usuario eliminado correctamente' })
-    } catch(error) {
-        res.status(500).json({error: error.message})
+    } catch (error) {
+        res.status(500).json({ error: error.message })
     }
 }
-const updateUserById = async(req, res) => {
+const updateUserById = async (req, res) => {
     try {
         const user = await User.findByPk(req.params.id)
         const { nickName } = req.body
         await user.update({ nickName })
         return res.status(200).json(user)
-    } catch(error) {
-        res.status(500).json({error: error.message})
+    } catch (error) {
+        res.status(500).json({ error: error.message })
     }
 }
 
-module.exports = { createUser, getUsers, getUserById, deleteUserById, updateUserById }
+
+
+
+///////////////////////// Afines a post
+
+// POST /redSocial/users/:id/posts
+const createPostByUser = async (req, res) => {
+    try {
+        const userId = req.params.id;
+        const { created_at, descripcion } = req.body;
+
+        const newPost = await Post.create({
+            created_at,
+            descripcion,
+            userId
+        });
+
+        return res.status(201).json(newPost);
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
+
+
+const getUserPosts = async (req, res) => {
+    try {
+        const userId = req.params.id;
+
+        // Buscamos las publicaciones asociadas al usuario recibido
+        const posts = await Post.findAll({
+            where: { userId }
+        });
+
+        return res.status(200).json(posts);
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
+
+
+// PUT /redSocial/users/:id/posts/:idPost
+const updatePostByUser = async (req, res) => {
+    try {
+        const { idPost } = req.params;
+        const { created_at, descripcion } = req.body;
+
+        const post = await Post.findByPk(idPost);
+        await post.update({ created_at, descripcion });
+
+        return res.status(200).json(post);
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
+// DELETE /redSocial/users/:id/posts/:idPost
+const deletePostByUser = async (req, res) => {
+    try {
+        const { idPost } = req.params;
+
+        const post = await Post.findByPk(idPost);
+        await post.destroy();
+
+        return res.status(200).json({ message: 'Post eliminado correctamente' });
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
+
+module.exports = { createUser, getUsers, getUserById, deleteUserById, updateUserById, createPostByUser, getUserPosts, updatePostByUser, deletePostByUser }

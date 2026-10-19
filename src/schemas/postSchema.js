@@ -38,6 +38,12 @@ const schemaPost = Joi.object({
     "string.min": "descripcion no puede estar vacía",
     "string.max": "descripcion debe tener como máximo {#limit} caracteres",
   }),
+
+  userId: Joi.number().integer().positive().optional().messages({
+    "number.base": "userId debe ser un número",
+    "number.integer": "userId debe ser un número entero",
+    "number.positive": "userId debe ser mayor a 0",
+  }),
 })
   .unknown(false)
   .messages({
