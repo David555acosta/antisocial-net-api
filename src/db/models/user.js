@@ -1,33 +1,51 @@
-// Modelo de usuario
-
+'use strict';
 const { Model } = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {
     static associate(models) {
-    // Usuarios que siguen a este usuario
-      User.hasMany(models.Follower, {
-        foreignKey: 'followedId',
-        as: 'followers'
+      // Usuarios que siguen a este usuario
+      if (models.Follower) {
+        User.hasMany(models.Follower, {
+          foreignKey: 'followedId',
+          as: 'followers'
         });
 
-      // Usuarios a los que sigue este usuario
-      User.hasMany(models.Follower, {
-        foreignKey: 'followerId',
-        as: 'following'
-      });
+        User.hasMany(models.Follower, {
+          foreignKey: 'followerId',
+          as: 'following'
+        });
+      }
+
+      // Relación con Post: Un usuario tiene muchos posts
+      if (models.Post) {
+        User.hasMany(models.Post, {
+          foreignKey: 'userId',
+          as: 'posts'
+        });
+      }
+
+      // Relación con Comment: Protegida para evitar undefined si el modelo no ha cargado
+      if (models.Comment) {
+        User.hasMany(models.Comment, {
+          foreignKey: 'idUser',
+          as: 'comments'
+        });
+      }
     }
   }
-  User.init({
 
+  User.init({
     nickName: {
-        type: DataTypes.STRING,
-        unique: true,
-        allowNull: false
+      type: DataTypes.STRING,
+      unique: true,
+      allowNull: false
     }
   }, {
     sequelize,
-    modelName: 'User'
-});
+    modelName: 'User',
+    timestamps: false
+  });
+
   return User;
 };

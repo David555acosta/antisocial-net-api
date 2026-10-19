@@ -1,18 +1,19 @@
 const { Router } = require("express");
 const router = Router();
 
-const { Post, Tag } = require("../db/models");
-
+const { Post, User } = require("../db/models");
 const { controllerPost } = require("../controllers");
+const postTag = require("../controllers/postTagController");
+const commentController = require("../controllers/commentController");
+
 const {
   validatorExist,
   validadorId,
   validatorSchema,
+  validatorExistInBody,
 } = require("../middlewares/generalValidators/validators");
 
 const { validatorQuery } = require("../middlewares/postValidator");
-
-const { schemaPost, schemaQueryOrder } = require("../schemas/postSchema");
 
 const {
   validatorPostHasNoTag,
@@ -21,15 +22,19 @@ const {
   validatorTagParam,
 } = require("../middlewares/tagValidator");
 
-const postTag = require("../controllers/postTagController");
+const { schemaPost, schemaQueryOrder } = require("../schemas/postSchema");
 const { schemaPostTag, schemaTag } = require("../schemas/tag.schema");
+const { schemaPostComment } = require("../schemas/comment.schema");
 
+// ----------------------------------------------------------------------------
+// Rutas de Post
+// ----------------------------------------------------------------------------
 router.get("/", validatorQuery(schemaQueryOrder), controllerPost.getAllPost);
 router.get(
   "/:id",
   validadorId,
   validatorExist(Post),
-  controllerPost.getPostById,
+  controllerPost.getPostById
 );
 router.post("/", validatorSchema(schemaPost), controllerPost.addPost);
 router.put(
@@ -37,17 +42,18 @@ router.put(
   validadorId,
   validatorExist(Post),
   validatorSchema(schemaPost),
-  controllerPost.updatePostById,
+  controllerPost.updatePostById
 );
 router.delete(
   "/:id",
   validadorId,
   validatorExist(Post),
-  controllerPost.deletePostById,
+  controllerPost.deletePostById
 );
 
-//////////////////////////////////////////////////////////////////////////////
-
+// ----------------------------------------------------------------------------
+// Rutas de Tags sobre Post
+// ----------------------------------------------------------------------------
 router.get("/:id/tags", validadorId, validatorExist(Post), postTag.getPostTags);
 router.post(
   "/:id/tags",
@@ -56,7 +62,7 @@ router.post(
   validatorSchema(schemaPostTag),
   validatorTagBody,
   validatorPostHasNoTag,
-  postTag.addPostTag,
+  postTag.addPostTag
 );
 router.delete(
   "/:id/tags/:idTag",
@@ -64,17 +70,43 @@ router.delete(
   validatorExist(Post),
   validatorTagParam,
   validatorPostHasTag,
-  postTag.removePostTag,
+  postTag.removePostTag
 );
-
 router.put(
   "/:id/tags/:idTag",
   validadorId,
   validatorExist(Post),
-  validatorTagParam,           // Valida que el idTag de la URL sea un número válido y exista
-  validatorPostHasTag,         // Valida que el post realmente tenga ese tag viejo
-  validatorSchema(schemaTag),  // Valida que en el body llegue una description válida (ej: { description: "friends" })
-  controllerPost.updatePostTagById,
+  validatorTagParam,
+  validatorPostHasTag,
+  validatorSchema(schemaTag),
+  controllerPost.updatePostTagById
+);
+
+// ----------------------------------------------------------------------------
+// Rutas de Comentarios sobre Post
+// ----------------------------------------------------------------------------
+router.get(
+  "/:id/comments",
+  validadorId,
+  validatorExist(Post),
+  commentController.getPostComments
+);
+router.post(
+  "/:id/comments",
+  validadorId,
+  validatorExist(Post),
+  validatorSchema(schemaPostComment),
+  validatorExistInBody(User, "idUser"),
+  commentController.addComment
+);
+
+
+///Obtener todos los comentarios de un post
+router.get(
+  "/:id/comments",
+  validadorId,
+  validatorExist(Post),
+  commentController.getPostComments
 );
 
 module.exports = router;

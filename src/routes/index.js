@@ -1,8 +1,15 @@
-const postRoutes = require("../routes/postRoutes")
-const userRoutes = require("../routes/userRoutes")
-const imageRoutes = require("../routes/imageRoutes")
-const followerRoutes = require("./followerRoutes")
-const tagRoutes = require('../routes/tagRoutes');
+const postRoutes = require("./postRoutes");
+const userRoutes = require("./userRoutes");
+const imageRoutes = require("./imageRoutes");
+const followerRoutes = require("./followerRoutes");
+const tagRoutes = require("./tagRoutes");
+const commentRoutes = require("./commentRoutes");
 
-// Comentarios pendientes: no cargar su router hasta completar User.
-module.exports = { postRoutes, userRoutes, imageRoutes, followerRoutes, tagRoutes}
+module.exports = {
+  postRoutes,
+  userRoutes,
+  imageRoutes,
+  followerRoutes,
+  tagRoutes,
+  commentRoutes,
+};
