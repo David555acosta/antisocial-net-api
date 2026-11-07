@@ -49,5 +49,29 @@ const validatorPostHasUser = async (req, res, next) => {
   next();
 };
 
+const validatorCommentOwner = async (req, res, next) => {
+    try {
+        const { id: userId, idComment } = req.params;
 
-module.exports = { validadorIdPost, validatorPostHasUser, validatorUnique };
+        const comment = await Comment.findByPk(idComment);
+
+        if (!comment) {
+            return res.status(404).json({
+                message: `El comentario con id ${idComment} no existe`
+            });
+        }
+
+        if (comment.idUser !== Number(userId)) {
+            return res.status(403).json({
+                message: 'No tienes permisos para modificar o eliminar un comentario que no es tuyo'
+            });
+        }
+
+        req.comment = comment;
+        next();
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
+module.exports = { validadorIdPost, validatorPostHasUser, validatorUnique, validatorCommentOwner};

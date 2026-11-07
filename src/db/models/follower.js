@@ -5,12 +5,14 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       Follower.belongsTo(models.User, {
         foreignKey: 'followerId',
-        as: 'followerUser'
+        as: 'followerUser',
+        onDelete: 'CASCADE'
       });
 
       Follower.belongsTo(models.User, {
         foreignKey: 'followedId',
-        as: 'followedUser'
+        as: 'followedUser',
+        onDelete: 'CASCADE'
       });
     }
   }

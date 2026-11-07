@@ -4,10 +4,10 @@ const router = Router();
 const { User, Post } = require("../db/models");
 const { controllerUser } = require("../controllers");
 const { validatorExist, validadorId, validatorSchema } = require("../middlewares/generalValidators/validators");
-const { validatorPostHasUser, validadorIdPost } = require("../middlewares/userValidator");
-const { schemaUser, schemaComment, validatorCommentOwner } = require("../schemas/userSchema");
+const { validatorPostHasUser, validadorIdPost, validatorCommentOwner } = require("../middlewares/userValidator");
+const { schemaUser, schemaComment } = require("../schemas/userSchema");
 const { schemaPost } = require("../schemas/postSchema");
-
+const { validatorUnique } = require("../middlewares/userValidator");
 /**
  * @swagger
  * /redSocial/users:
@@ -65,7 +65,7 @@ router.get('/:id', validadorId, validatorExist(User), controllerUser.getUserById
  *       400:
  *         description: Datos inválidos.
  */
-router.post('/', validatorSchema(schemaUser), controllerUser.createUser);
+router.post('/', validatorSchema(schemaUser), validatorUnique(User, 'nickName'), controllerUser.createUser);
 
 /**
  * @swagger
@@ -95,7 +95,7 @@ router.post('/', validatorSchema(schemaUser), controllerUser.createUser);
  *       404:
  *         description: Usuario no encontrado.
  */
-router.put('/:id', validadorId, validatorExist(User), validatorSchema(schemaUser), controllerUser.updateUserById);
+router.put('/:id', validadorId, validatorExist(User), validatorSchema(schemaUser),validatorUnique(User, 'nickName'), controllerUser.updateUserById);
 
 /**
  * @swagger
@@ -115,7 +115,7 @@ router.put('/:id', validadorId, validatorExist(User), validatorSchema(schemaUser
  *       404:
  *         description: Usuario no encontrado.
  */
-router.delete('/:id', validadorId, validatorExist(User), validatorSchema(schemaUser), controllerUser.deleteUserById);
+router.delete('/:id', validadorId, validatorExist(User), controllerUser.deleteUserById);
 
 
 // --- ENDPOINTS DE POSTS DESDE USUARIO ---

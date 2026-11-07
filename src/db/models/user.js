@@ -8,12 +8,14 @@ module.exports = (sequelize, DataTypes) => {
       if (models.Follower) {
         User.hasMany(models.Follower, {
           foreignKey: 'followedId',
-          as: 'followers'
+          as: 'followers',
+          onDelete: 'CASCADE'
         });
 
         User.hasMany(models.Follower, {
           foreignKey: 'followerId',
-          as: 'following'
+          as: 'following',
+          onDelete: 'CASCADE'
         });
       }
 
@@ -21,7 +23,8 @@ module.exports = (sequelize, DataTypes) => {
       if (models.Post) {
         User.hasMany(models.Post, {
           foreignKey: 'userId',
-          as: 'posts'
+          as: 'posts',
+          onDelete: 'CASCADE'
         });
       }
 
@@ -29,7 +32,8 @@ module.exports = (sequelize, DataTypes) => {
       if (models.Comment) {
         User.hasMany(models.Comment, {
           foreignKey: 'idUser',
-          as: 'comments'
+          as: 'comments',
+          onDelete: 'CASCADE'
         });
       }
     }
